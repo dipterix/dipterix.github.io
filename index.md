@@ -49,16 +49,16 @@ Peer-reviewed journal articles, newest first. Conference abstracts and preprints
   * [ravecore](https://rave.wiki/ravecore/): Core RAVE package for handling gigabyte-scale iEEG and DBS datasets
   * [ravedash](https://dipterix.org/ravedash): Dashboards for interactive scientific visualization
 * Your Advanced Electrode Localizer (YAEL, [video demo](https://youtu.be/hfHZMfqIaGY), [code](https://github.com/rave-ieeg/rave-pipelines/tree/main/modules/electrode_localization))
-* Web-based 3D brain viewer ([R:threeBrain](https://dipterix.org/threeBrain))
+* Web-based 3D brain viewer ([threeBrain](https://dipterix.org/threeBrain))
 * Imaging and electrophysiology data IO
   * [bidsr](https://dipterix.org/bidsr): Parser for the Brain Imaging Data Structure ([BIDS](https://bids-specification.readthedocs.io))
   * [readNSx](https://dipterix.org/readNSx): Reader for NEV/NSx files (Blackrock Neurotech, Ripple Neuro) and BCI2000 (a general-purpose brain-computer interface system) recordings
   * [ieegio](https://dipterix.org/ieegio): Swiss Army knife for iEEG, DBS, and medical imaging file formats
-* Out-of-memory array (tensor) storage ([R:filearray](https://dipterix.org/filearray))
-* Functional group-bridge regression ([R:spfda](https://dipterix.org/spfda))
-* Overlapping cluster detection with functional FDR control (package under development; [R:focr](https://github.com/dipterix/focr), [ICSA 2023](https://www.dropbox.com/s/p35pzgcb3lwsh6h/2023-ICSA-eFCR-20230601.pdf?dl=0))
-* iEEG signal processing toolbox ([R:ravetools](https://dipterix.org/ravetools))
-* Interface to ANTs (Advanced Normalization Tools; [R:rpyANTs](https://dipterix.org/rpyANTs))
-* Isolated Python environments for reproducible R pipelines ([R:rpymat](https://dipterix.org/rpymat))
-* Modular Shiny dashboard templates with AI-agent support ([R:shidashi](https://dipterix.org/shidashi))
+* Out-of-memory array (tensor) storage ([filearray](https://dipterix.org/filearray))
+* Functional group-bridge regression ([spfda](https://dipterix.org/spfda))
+* Overlapping cluster detection with functional FDR control (package under development; [focr](https://github.com/dipterix/focr), [ICSA 2023](https://www.dropbox.com/s/p35pzgcb3lwsh6h/2023-ICSA-eFCR-20230601.pdf?dl=0))
+* iEEG signal processing toolbox ([ravetools](https://dipterix.org/ravetools))
+* Interface to ANTs (Advanced Normalization Tools; [rpyANTs](https://dipterix.org/rpyANTs))
+* Isolated Python environments for reproducible R pipelines ([rpymat](https://dipterix.org/rpymat))
+* Modular Shiny dashboard templates with AI-agent support ([shidashi](https://dipterix.org/shidashi))
 
