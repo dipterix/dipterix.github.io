@@ -43,7 +43,7 @@ Peer-reviewed journal articles, newest first. Conference abstracts and preprints
 
 ### Open-Source Toolbox
 
-* Reproducible Analysis and Visualization of iEEG (RAVE) ([rave.wiki](https://rave.wiki), supported by NIH R24MH117529)
+* Reproducible Analysis and Visualization of iEEG (RAVE) ([rave.wiki](https://rave.wiki), supported by NIH R01MH133717, U01NS113339, R24MH117529)
   * [ravepipeline](https://dipterix.org/ravepipeline): Reproducible pipeline framework for scientific studies
   * [ravetools](https://dipterix.org/ravetools): Signal-processing and image-registration toolbox for iEEG
   * [ravecore](https://rave.wiki/ravecore/): Core RAVE package for handling gigabyte-scale iEEG and DBS datasets
