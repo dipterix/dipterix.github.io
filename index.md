@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Zhengjia Wang
-subtitle: Perelman School of Medicine, University of Pennsylvania, USA.
+subtitle: Department of Neurosurgery, Perelman School of Medicine, University of Pennsylvania, USA.
 ---
 
 <aside class="profile">
@@ -9,11 +9,13 @@ subtitle: Perelman School of Medicine, University of Pennsylvania, USA.
   <p class="address">Richards, 601A<br>3700 Hamilton Walk<br>Philadelphia, PA 19104</p>
 </aside>
 
-I am a Research Associate at [Beauchamp's Lab](https://beauchamplab.com/), Department of Neurosurgery, University of Pennsylvania. 
+Dr. Wang is a Research Associate at [Beauchamp's Lab](https://beauchamplab.com/). 
 
-My research focuses on developing statistical machine learning tools and software packages to help people make reproducible scientific discoveries, mainly interpretable machine learning, functional data analysis, multiple testing procedures with applications in neuroscience.
+His research focuses on developing statistical machine learning tools and software packages to help people make reproducible scientific discoveries, mainly interpretable machine learning, functional data analysis, multiple testing procedures with applications in neuroscience.
 
 * [Google Scholar](https://scholar.google.com/citations?hl=en&user=CMesk0IAAAAJ), [ORCID](https://orcid.org/0000-0001-5629-1116)
+* [Github](https://github.com/dipterix)
+* Email: `zhengjia.wang` *at* `pennmedicine` _dot_ `upenn` _dot_ `edu`
 
 ### Education
 
@@ -21,21 +23,35 @@ My research focuses on developing statistical machine learning tools and softwar
 * M.A., Statistics, Rice University (2016-2017)
 * B.S., Statistics, University of Science and Technology of China (2009-2013)
 
-### Software
+### Publication
 
-* Reproducible framework for Analyzing and Visualization human iEEG (RAVE) ([rave.wiki](https://rave.wiki), supported by NIH R24MH117529)
+Peer-reviewed journal articles, newest first. Conference abstracts and preprints are listed on [Google Scholar](https://scholar.google.com/citations?hl=en&user=CMesk0IAAAAJ).
+
+* Eckstein K, Androulakis A, Dao TT, …, **Wang Z**, …, Rorden C. Seamless neuroimaging visualization: The NiiVue wrapper ecosystem. *Aperture Neuro*, 2026; 6. [doi:10.52294/001c.167815](https://doi.org/10.52294/001c.167815)
+* Tan X, Bersali A, Ingram K, …, **Wang Z**, …, Li M. Artificial intelligence (AI)-facilitated analysis of single-image tissue Doppler signal to characterize right ventricular dysfunction. *Echocardiography*, 2026; 43(4):e70447. [doi:10.1111/echo.70447](https://doi.org/10.1111/echo.70447)
+* Wang J, Lesage AC, Zhou O, Malagaris I, O'Leary S, Camarillo Rodriguez L, Silveira DC, **Wang Z**, Zhang Y, Karas PJ. Building an ecosystem of seizure localization methods: Neural fragility as the first step. *eNeuro*, 2026; 13(3):ENEURO.0340-25.2026. [doi:10.1523/ENEURO.0340-25.2026](https://doi.org/10.1523/ENEURO.0340-25.2026)
+* Ma H, **Wang Z**, Zhang X, Magnotti JF, Beauchamp MS. A deep neural network model of audiovisual speech recognition reports the McGurk effect. *Psychonomic Bulletin & Review*, 2026; 33(2):84. [doi:10.3758/s13423-025-02846-8](https://doi.org/10.3758/s13423-025-02846-8)
+* Nho YH, Qiu L, Seilheimer RL, …, **Wang Z**, …, Halpern CH. Human orbitofrontal neural activity is linked to obsessive-compulsive behavioral dynamics. *Cell*, 2026; 189(3):739–747.e8. [doi:10.1016/j.cell.2025.12.037](https://doi.org/10.1016/j.cell.2025.12.037)
+* O'Leary S, Lesage AC, Camarillo-Rodriguez L, …, **Wang Z**, …, Karas PJ. Integrating data across oscillatory power bands predicts the seizure onset zone in focal epilepsies. *Brain Communications*, 2026; 8(1):fcag008. [doi:10.1093/braincomms/fcag008](https://doi.org/10.1093/braincomms/fcag008)
+* Zhang Y, Magnotti JF, Zhang X, **Wang Z**, Yu Y, Davis KA, Sheth SA, Chen HI, Yoshor D, Beauchamp MS. Stereoelectroencephalography reveals neural signatures of multisensory integration in the human superior temporal sulcus during audiovisual speech perception. *Journal of Neuroscience*, 2025; 45(42):e1037252025. [doi:10.1523/JNEUROSCI.1037-25.2025](https://doi.org/10.1523/JNEUROSCI.1037-25.2025)
+* **Wang Z**, Magnotti JF, Zhang X, Beauchamp MS. YAEL: Your Advanced Electrode Localizer. *eNeuro*, 2023; 10(10):ENEURO.0328-23.2023. [doi:10.1523/ENEURO.0328-23.2023](https://doi.org/10.1523/ENEURO.0328-23.2023)
+* Subash P, Gray A, Boswell M, …, **Wang Z**, …, Duncan D. A comparison of neuroelectrophysiology databases. *Scientific Data*, 2023; 10(1):719. [doi:10.1038/s41597-023-02614-0](https://doi.org/10.1038/s41597-023-02614-0)
+* Metzger BA, Kalva P, Mocchi MM, …, **Wang Z**, …, Bijanki KR. Intracranial stimulation and EEG feature analysis reveal affective salience network specialization. *Brain*, 2023; 146(10):4366–4377. [doi:10.1093/brain/awad200](https://doi.org/10.1093/brain/awad200)
+* **Wang Z**, Magnotti JF, Beauchamp MS, Li M. Functional group bridge for simultaneous regression and support estimation. *Biometrics*, 2023; 79(2):1226–1238. [doi:10.1111/biom.13684](https://doi.org/10.1111/biom.13684)
+* Magnotti JF, **Wang Z**, Beauchamp MS. RAVE: Comprehensive open-source software for reproducible analysis and visualization of intracranial EEG data. *NeuroImage*, 2020; 223:117341. [doi:10.1016/j.neuroimage.2020.117341](https://doi.org/10.1016/j.neuroimage.2020.117341)
+* Metzger BA, Magnotti JF, **Wang Z**, Nesbitt E, Karas PJ, Yoshor D, Beauchamp MS. Responses to visual speech in human posterior superior temporal gyrus examined with iEEG deconvolution. *Journal of Neuroscience*, 2020; 40(36):6938–6948. [doi:10.1523/JNEUROSCI.0279-20.2020](https://doi.org/10.1523/JNEUROSCI.0279-20.2020)
+
+### Open-source Toolbox
+
+* Reproducible Analysis and Visualization of iEEG (RAVE) ([rave.wiki](https://rave.wiki), [R:ravecore](https://rave.wiki/ravecore/), supported by NIH R24MH117529)
+* Your Advanced Electrode Localizer (YAEL, [video demo](https://youtu.be/hfHZMfqIaGY), [code](https://github.com/rave-ieeg/rave-pipelines/tree/main/modules/electrode_localization))
 * Web-based 3D brain viewer ([R:threeBrain](https://dipterix.org/threeBrain))
-* Yet Another Electrode Localizer (YAEL, [video demo](https://youtu.be/hfHZMfqIaGY))
 * Out-of-memory array (tensor) storage ([R:filearray](https://dipterix.org/filearray))
 * Functional group-bridge regression ([R:spfda](https://dipterix.org/spfda))
 * Overlapped cluster detection with functional FDR control (package under development [R:focr](https://github.com/dipterix/focr), [ICSA 2023](https://www.dropbox.com/s/p35pzgcb3lwsh6h/2023-ICSA-eFCR-20230601.pdf?dl=0))
-* Neuroimaging tools:
-  - iEEG signal processing toolbox ([R:ravetools](https://dipterix.org/ravetools))
-  - Interface to ANTs (Advanced Normalization Tools [R:rpyANTs](https://dipterix.org/rpyANTs))
-  - Imaging data IO & data pipelines ([R:readNSx](https://dipterix.org/readNSx), [R:raveio](https://dipterix.org/raveio))
+* iEEG signal processing toolbox ([R:ravetools](https://dipterix.org/ravetools))
+* Interface to ANTs (Advanced Normalization Tools; [R:rpyANTs](https://dipterix.org/rpyANTs))
+* Isolated Python environments for reproducible R pipelines ([R:rpymat](https://dipterix.org/rpymat))
+* Imaging data IO & data pipelines ([R:readNSx](https://dipterix.org/readNSx), [R:raveio](https://beauchamplab.github.io/raveio/), [R:ieegio](https://dipterix.org/ieegio), [R:bidsr](https://dipterix.org/bidsr), [R:ravepipeline](https://dipterix.org/ravepipeline))
+* Modular Shiny dashboard templates with AI-agent support ([R:shidashi](https://dipterix.org/shidashi))
 
-
-### Links
-
-* Email: `zhengjia.wang` *at* `pennmedicine` _dot_ `upenn` _dot_ `edu`
-* [Github](https://github.com/dipterix)

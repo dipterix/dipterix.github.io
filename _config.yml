@@ -5,6 +5,7 @@ description: >-
   Neurosurgery, University of Pennsylvania. Statistical machine learning tools
   and open-source software for reproducible neuroscience.
 lang: en
+theme: null  # stop GitHub Pages applying its default (Primer) theme
 google_analytics: G-R085R7CRFY  # delete this line to turn off Google Analytics
 
 exclude:
