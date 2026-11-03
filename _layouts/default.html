@@ -1,36 +1,57 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang }}">
-
-  <!-- Head -->
-  <head>
-  {%- if page.redirect -%}
-    <meta http-equiv="refresh" content="3; url={{ site.baseurl | prepend: site.url }}/" />
-  {%- endif -%}
-  {% include head.html %}
-  </head>
-
-  <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
-
-    <!-- Header -->
-    {%- include header.html %}
-
-    <!-- Content -->
-    <div style="width:100%; overflow-x:hidden;">
-      <div class="container mt-5">
-        {{ content }}
-      </div>
-    </div>
-
-    <!-- Footer -->
-    {%- include footer.html %}
-
-    <!-- JavaScripts -->
-    {% include scripts/jquery.html %}
-    {% include scripts/bootstrap.html %}
-    {% include scripts/masonry.html %}
-    {% include scripts/misc.html %}
-    {% include scripts/mathjax.html %}
-    {% include scripts/analytics.html %}
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <link rel="icon" href="/assets/img/rave-logo-1x1-small.jpg">
+  {% if site.google_analytics %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', '{{ site.google_analytics }}');
+  </script>
+  {% endif %}
+  <style>
+    :root { --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --link: #0b62c4; --rule: #d8dee4; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --link: #6cb6ff; --rule: #30363d; }
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light dark; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; }
+    h1 { margin: 0; font-size: 2.25rem; font-weight: 600; line-height: 1.2; }
+    .subtitle { margin: .35rem 0 1.75rem; color: var(--muted); }
+    h3 { margin: 1.75rem 0 .5rem; font-size: 1.15rem; }
+    ul { padding-left: 1.25rem; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .profile { float: right; width: min(100%, 32rem); margin: 0 0 1rem 2rem; }
+    .particle-container { position: relative; width: 100%; height: 22rem; opacity: .6; }
+    .address { margin: .25rem 0 0; color: var(--muted); font-size: .95rem; text-align: right; }
+    footer { clear: both; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
+    @media (max-width: 900px) {
+      .profile { float: none; width: 100%; margin: 0 0 1rem; }
+      .particle-container { height: 16rem; }
+      .address { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>{{ site.title }}</h1>
+    {% if page.subtitle %}<p class="subtitle">{{ page.subtitle }}</p>{% endif %}
+    {{ content }}
+    <footer>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</footer>
+  </main>
+  <script src="/assets/js/particle.js"></script>
+</body>
 </html>
