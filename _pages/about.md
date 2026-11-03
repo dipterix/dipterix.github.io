@@ -17,9 +17,9 @@ selected_papers: false # includes a list of papers marked as "selected={true}"
 social: false  # includes social icons at the bottom of the page
 ---
 
-I am a Postdoc at [Beauchamp's Lab](https://beauchamplab.com/), Department of Neurosurgery, University of Pennsylvania. 
+I am a Research Associate at [Beauchamp's Lab](https://beauchamplab.com/), Department of Neurosurgery, University of Pennsylvania. 
 
-My research focuses on developing statistical machine learning tools and software packages to help people make reproducible scientific discoveries, mainly interpretable machine learning, functional data analysis, multiple testing procedures with applications in neuroscience.
+My research focuses on cognitive computational neuroscience, developing statistical machine learning tools and software packages to help people make reproducible scientific discoveries, mainly interpretable machine learning, functional data analysis, multiple testing procedures with applications in humain intracranial electroencephalography and deep-brain stimulation.
 
 * [Google Scholar](https://scholar.google.com/citations?hl=en&user=CMesk0IAAAAJ), [ORCID](https://orcid.org/0000-0001-5629-1116)
 
@@ -31,10 +31,10 @@ My research focuses on developing statistical machine learning tools and softwar
 
 ### Software
 
-* Reproducible framework for Analyzing and Visualization human iEEG (RAVE) ([rave.wiki](https://rave.wiki), supported by NIH R24MH117529)
-* Web-based 3D brain viewer ([R:threeBrain](https://dipterix.org/threeBrain))
-* Yet Another Electrode Localizer (YAEL, [video demo](https://youtu.be/hfHZMfqIaGY))
-* Out-of-memory array (tensor) storage ([R:filearray](https://dipterix.org/filearray))
+* Reproducible framework for Analyzing and Visualization human iEEG (RAVE) ([rave.wiki](https://rave.wiki), supported by NIH R01MH133717, U01NS113339, R24MH117529)
+* Your advanced electrode localizer (YAEL) ([R:threeBrain](https://dipterix.org/threeBrain), [Python:threebrainpy](https://github.com/dipterix/threebrainpy), [JS:three-brain-js](https://github.com/dipterix/three-brain-js), [video demo](https://youtu.be/hfHZMfqIaGY))
+* Brain imaging data structure (BIDS)-iEEG parser [R:bidsr](https://dipterix.org/bidsr)
+* Out-of-memory array (tensor) computation ([R:filearray](https://dipterix.org/filearray))
 * Functional group-bridge regression ([R:spfda](https://dipterix.org/spfda))
 * Overlapped cluster detection with functional FDR control (package under development [R:focr](https://github.com/dipterix/focr), [ICSA 2023](https://www.dropbox.com/s/p35pzgcb3lwsh6h/2023-ICSA-eFCR-20230601.pdf?dl=0))
 * Neuroimaging tools:
