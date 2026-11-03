@@ -9,12 +9,12 @@ subtitle: Department of Neurosurgery, Perelman School of Medicine, University of
   <p class="address">Richards, 601A<br>3700 Hamilton Walk<br>Philadelphia, PA 19104</p>
 </aside>
 
-Dr. Wang is a Research Associate at [Beauchamp's Lab](https://beauchamplab.com/). 
+Dr. Wang is a Research Associate at the [Beauchamp Lab](https://beauchamplab.com/).
 
-His research focuses on developing statistical machine learning tools and software packages to help people make reproducible scientific discoveries, mainly interpretable machine learning, functional data analysis, multiple testing procedures with applications in neuroscience.
+His research focuses on cognitive computational neuroscience and on developing statistical machine learning tools and software packages that help researchers make reproducible scientific discoveries. His main areas are interpretable machine learning, functional data analysis, and multiple testing procedures, with applications to human brain-computer interfaces (BCI), including intracranial electroencephalography (iEEG) and deep brain stimulation (DBS).
 
 * [Google Scholar](https://scholar.google.com/citations?hl=en&user=CMesk0IAAAAJ), [ORCID](https://orcid.org/0000-0001-5629-1116)
-* [Github](https://github.com/dipterix)
+* [GitHub](https://github.com/dipterix)
 * Email: `zhengjia.wang` *at* `pennmedicine` _dot_ `upenn` _dot_ `edu`
 
 ### Education
@@ -23,7 +23,7 @@ His research focuses on developing statistical machine learning tools and softwa
 * M.A., Statistics, Rice University (2016-2017)
 * B.S., Statistics, University of Science and Technology of China (2009-2013)
 
-### Publication
+### Publications
 
 Peer-reviewed journal articles, newest first. Conference abstracts and preprints are listed on [Google Scholar](https://scholar.google.com/citations?hl=en&user=CMesk0IAAAAJ).
 
@@ -41,17 +41,24 @@ Peer-reviewed journal articles, newest first. Conference abstracts and preprints
 * Magnotti JF, **Wang Z**, Beauchamp MS. RAVE: Comprehensive open-source software for reproducible analysis and visualization of intracranial EEG data. *NeuroImage*, 2020; 223:117341. [doi:10.1016/j.neuroimage.2020.117341](https://doi.org/10.1016/j.neuroimage.2020.117341)
 * Metzger BA, Magnotti JF, **Wang Z**, Nesbitt E, Karas PJ, Yoshor D, Beauchamp MS. Responses to visual speech in human posterior superior temporal gyrus examined with iEEG deconvolution. *Journal of Neuroscience*, 2020; 40(36):6938–6948. [doi:10.1523/JNEUROSCI.0279-20.2020](https://doi.org/10.1523/JNEUROSCI.0279-20.2020)
 
-### Open-source Toolbox
+### Open-Source Toolbox
 
-* Reproducible Analysis and Visualization of iEEG (RAVE) ([rave.wiki](https://rave.wiki), [R:ravecore](https://rave.wiki/ravecore/), supported by NIH R24MH117529)
+* Reproducible Analysis and Visualization of iEEG (RAVE) ([rave.wiki](https://rave.wiki), supported by NIH R24MH117529)
+  * [ravepipeline](https://dipterix.org/ravepipeline): Reproducible pipeline framework for scientific studies
+  * [ravetools](https://dipterix.org/ravetools): Signal-processing and image-registration toolbox for iEEG
+  * [ravecore](https://rave.wiki/ravecore/): Core RAVE package for handling gigabyte-scale iEEG and DBS datasets
+  * [ravedash](https://dipterix.org/ravedash): Dashboards for interactive scientific visualization
 * Your Advanced Electrode Localizer (YAEL, [video demo](https://youtu.be/hfHZMfqIaGY), [code](https://github.com/rave-ieeg/rave-pipelines/tree/main/modules/electrode_localization))
 * Web-based 3D brain viewer ([R:threeBrain](https://dipterix.org/threeBrain))
+* Imaging and electrophysiology data IO
+  * [bidsr](https://dipterix.org/bidsr): Parser for the Brain Imaging Data Structure ([BIDS](https://bids-specification.readthedocs.io))
+  * [readNSx](https://dipterix.org/readNSx): Reader for NEV/NSx files (Blackrock Neurotech, Ripple Neuro) and BCI2000 (a general-purpose brain-computer interface system) recordings
+  * [ieegio](https://dipterix.org/ieegio): Swiss Army knife for iEEG, DBS, and medical imaging file formats
 * Out-of-memory array (tensor) storage ([R:filearray](https://dipterix.org/filearray))
 * Functional group-bridge regression ([R:spfda](https://dipterix.org/spfda))
-* Overlapped cluster detection with functional FDR control (package under development [R:focr](https://github.com/dipterix/focr), [ICSA 2023](https://www.dropbox.com/s/p35pzgcb3lwsh6h/2023-ICSA-eFCR-20230601.pdf?dl=0))
+* Overlapping cluster detection with functional FDR control (package under development; [R:focr](https://github.com/dipterix/focr), [ICSA 2023](https://www.dropbox.com/s/p35pzgcb3lwsh6h/2023-ICSA-eFCR-20230601.pdf?dl=0))
 * iEEG signal processing toolbox ([R:ravetools](https://dipterix.org/ravetools))
 * Interface to ANTs (Advanced Normalization Tools; [R:rpyANTs](https://dipterix.org/rpyANTs))
 * Isolated Python environments for reproducible R pipelines ([R:rpymat](https://dipterix.org/rpymat))
-* Imaging data IO & data pipelines ([R:readNSx](https://dipterix.org/readNSx), [R:raveio](https://beauchamplab.github.io/raveio/), [R:ieegio](https://dipterix.org/ieegio), [R:bidsr](https://dipterix.org/bidsr), [R:ravepipeline](https://dipterix.org/ravepipeline))
 * Modular Shiny dashboard templates with AI-agent support ([R:shidashi](https://dipterix.org/shidashi))
 
