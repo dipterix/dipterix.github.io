@@ -11,7 +11,7 @@ subtitle: Department of Neurosurgery, Perelman School of Medicine, University of
 
 Dr. Wang is a Research Associate at the Department of Neurosurgery, Perelman School of Medicine, University of Pennsylvania.
 
-His research focuses on cognitive computational neuroscience and on developing statistical machine learning tools and software packages that help researchers make reproducible scientific discoveries. His main areas are interpretable machine learning, functional data analysis, and multiple testing procedures, with applications to human brain-computer interfaces (BCI), including intracranial electroencephalography (iEEG) and deep brain stimulation (DBS).
+His research is in cognitive computational neuroscience, where he develops statistical machine learning methods and open-source software that help researchers make reproducible discoveries. His methodological work focuses on interpretable machine learning, functional data analysis, and multiple testing, with applications to human intracranial electroencephalography (iEEG), deep brain stimulation (DBS), and brain-computer interfaces (BCI).
 
 * [Google Scholar](https://scholar.google.com/citations?hl=en&user=CMesk0IAAAAJ), [ORCID](https://orcid.org/0000-0001-5629-1116)
 * [GitHub](https://github.com/dipterix)
