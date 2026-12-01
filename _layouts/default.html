@@ -40,6 +40,9 @@
     th, td { padding: .3rem 1rem .3rem 0; white-space: nowrap; }
     th { border-bottom: 1px solid var(--rule); }
     td img { max-width: none; vertical-align: middle; }
+    /* only the last column (descriptions) wraps: badge cells stay on one line and the table fits on desktop */
+    td:last-child { white-space: normal; }
+    td:last-child a { display: inline-block; min-width: 12rem; }  /* readable width when the table scrolls on phones */
     /* GitHub activity card (filled by /assets/js/gh-card.js) */
     #gh-card {
       background: #0d1f14; color: #d1fae5; font-family: system-ui, sans-serif;
