@@ -1,129 +1,65 @@
 // GitHub activity card: fills <div id="gh-card"> on the front page.
-// Uses GitHub's public API without a token (60 requests per hour per visitor
-// IP). One uncached load makes about 4 requests; results are saved in
-// localStorage for SAVE_MINUTES.
+// The numbers and the past year's contribution calendar come from
+// /assets/data/github.json, which .github/scripts/github-stats.sh writes on
+// every site build (each push to master and every Saturday night), so
+// visitors never call the GitHub API.
 (() => {
   const card = document.getElementById("gh-card");
   if (!card) return;
 
-  const USERNAME = "dipterix";
-  const SAVE_MINUTES = 60;   // reuse data for this long
-  // GitHub's public events API only returns about the last 30 days, so a longer
-  // window shows empty weeks even when there was activity.
-  const DAYS = 30;
-  const COLORS = ["#1a3323", "#14532d", "#1e7a3c", "#2fb35a", "#4ade80"];
+  const COLORS = ["#1a3323", "#14532d", "#1e7a3c", "#2fb35a", "#4ade80"];  // GitHub's levels 0-4
+  const CELL = 10, STEP = 13;   // tile size and tile-to-tile distance, in SVG units
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-  async function getJSON(path) {
-    const res = await fetch("https://api.github.com" + path);
-    if (res.status === 403 || res.status === 429) throw new Error("GitHub's hourly limit was reached. Try again later.");
-    if (!res.ok) throw new Error("Could not load data from GitHub.");
-    return res.json();
-  }
-
-  // Read a list endpoint page by page (100 per page), up to maxPages pages
-  async function getPages(path, maxPages) {
-    let items = [];
-    for (let page = 1; page <= maxPages; page++) {
-      const batch = await getJSON(`${path}?per_page=100&page=${page}`);
-      items = items.concat(batch);
-      if (batch.length < 100) break;
-    }
-    return items;
-  }
-
-  function escapeHTML(s) {
-    return String(s).replace(/[&<>"']/g, c =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  }
-
-  function dayKey(d) {
-    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  }
-
-  async function loadData() {
-    // Use saved data if it's recent, so visitors don't hit GitHub's limit
-    try {
-      const saved = JSON.parse(localStorage.getItem("gh-" + USERNAME));
-      if (saved && Date.now() - saved.time < SAVE_MINUTES * 60000) return saved.data;
-    } catch (e) {}
-
-    const user = await getJSON(`/users/${USERNAME}`);
-    // Read every page of repos: the first 100 alone miss many of the stars
-    const repos = (await getPages(`/users/${USERNAME}/repos`, 10)).filter(r => !r.fork);
-    const events = await getPages(`/users/${USERNAME}/events/public`, 3);
-
-    // Count each project's main language
-    const languages = {};
-    repos.forEach(r => { if (r.language) languages[r.language] = (languages[r.language] || 0) + 1; });
-
-    // Count activities per day (skip "starred a project" so it shows your own work)
-    const days = {};
-    events.filter(e => e.type !== "WatchEvent").forEach(e => {
-      const k = dayKey(new Date(e.created_at));
-      days[k] = (days[k] || 0) + 1;
-    });
-
-    const data = {
-      name: user.name || user.login,
-      url: user.html_url,
-      avatar: user.avatar_url,
-      projects: user.public_repos,
-      followers: user.followers,
-      stars: repos.reduce((sum, r) => sum + r.stargazers_count, 0),
-      languages: Object.entries(languages).sort((a, b) => b[1] - a[1]).slice(0, 5),
-      days
-    };
-    try { localStorage.setItem("gh-" + USERNAME, JSON.stringify({ time: Date.now(), data })); } catch (e) {}
-    return data;
-  }
-
-  function level(n) {
-    if (n === 0) return 0;
-    if (n === 1) return 1;
-    if (n <= 3) return 2;
-    if (n <= 6) return 3;
-    return 4;
-  }
+  const fmt = n => Number(n).toLocaleString("en-US");
+  // Calendar days are plain dates ("2026-11-30"); read and print them in UTC so
+  // the visitor's time zone can't shift them by a day
+  const utcDate = s => new Date(s + "T00:00:00Z");
+  const dayName = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
   function render(d) {
-    // Count the last DAYS days. The grid starts on the Sunday before, like
-    // GitHub's chart, and leaves the days before the window blank.
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const start = new Date(today);
-    start.setDate(start.getDate() - (DAYS - 1));
-    const first = new Date(start);
-    first.setDate(first.getDate() - first.getDay());
+    const width = d.weeks.length * STEP - (STEP - CELL);
+    const height = 7 * STEP - (STEP - CELL);
 
-    let squares = "", total = 0;
-    for (let day = new Date(first); day <= today; day.setDate(day.getDate() + 1)) {
-      if (day < start) { squares += "<span></span>"; continue; }
-      const n = d.days[dayKey(day)] || 0;
-      total += n;
-      squares += `<span style="background:${COLORS[level(n)]}" title="${n} on ${day.toDateString()}"></span>`;
-    }
+    // One column per week, one row per weekday (Sunday on top), like GitHub's chart
+    let tiles = "";
+    d.weeks.forEach((week, w) => week.forEach(([date, count, level]) => {
+      const day = utcDate(date);
+      const what = count === 0 ? "No contributions" : count === 1 ? "1 contribution" : `${fmt(count)} contributions`;
+      tiles += `<rect x="${w * STEP}" y="${day.getUTCDay() * STEP}" width="${CELL}" height="${CELL}" rx="2"` +
+               ` fill="${COLORS[level] || COLORS[0]}"><title>${what} on ${dayName(day)}</title></rect>`;
+    }));
 
-    const max = d.languages.length ? d.languages[0][1] : 1;
-    const langs = d.languages.map(([name, count]) =>
-      `<div class="gh-lang"><span style="width:90px">${escapeHTML(name)}</span>
-       <div class="gh-bar" style="width:${(count / max) * 150}px"></div><span>${count}</span></div>`
-    ).join("");
+    // Month names above the week where each month starts; skip a month with
+    // fewer than 3 weeks shown (at either end), where its name would not fit
+    const starts = [];
+    d.weeks.forEach((week, w) => {
+      const m = utcDate(week[0][0]).getUTCMonth();
+      if (!starts.length || starts[starts.length - 1].m !== m) starts.push({ w, m });
+    });
+    const months = starts
+      .filter((s, i) => (i + 1 < starts.length ? starts[i + 1].w : d.weeks.length) - s.w >= 3)
+      .map(s => `<span style="left:${(100 * s.w * STEP / width).toFixed(2)}%">${MONTHS[s.m]}</span>`)
+      .join("");
+
+    const updated = new Date(d.updated).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
     card.innerHTML = `
-      <div class="gh-head"><img src="${escapeHTML(d.avatar)}" alt=""><a href="${escapeHTML(d.url)}" target="_blank">${escapeHTML(d.name)}</a></div>
       <div class="gh-stats">
-        <div><b>${d.projects}</b>Projects</div>
-        <div><b>${d.stars}</b>Stars</div>
-        <div><b>${d.followers}</b>Followers</div>
+        <div><b>${fmt(d.projects)}</b>Projects</div>
+        <div><b>${fmt(d.stars)}</b>Stars</div>
+        <div><b>${fmt(d.followers)}</b>Followers</div>
+        <div><b>${fmt(d.issues)}</b>Issues<small>past year</small></div>
+        <div><b>${fmt(d.prs)}</b>PRs<small>past year</small></div>
       </div>
-      <div>${total} activities in the last ${DAYS} days</div>
-      <div class="gh-grid">${squares}</div>
-      <div>Top languages</div>
-      ${langs}
-      <div class="gh-note">Data from GitHub. New activity can take a few hours to appear.</div>`;
+      <div>${fmt(d.contributions)} contributions in the past year</div>
+      <div class="gh-months">${months}</div>
+      <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Daily GitHub contributions in the past year">${tiles}</svg>
+      <div class="gh-note">Data from GitHub, updated ${updated}.</div>`;
   }
 
-  loadData().then(render).catch(err => {
-    card.textContent = err.message;
-  });
+  fetch("/assets/data/github.json")
+    .then(res => { if (!res.ok) throw new Error(res.statusText); return res.json(); })
+    .then(render)
+    .catch(() => { card.textContent = "GitHub activity is not available right now."; });
 })();
