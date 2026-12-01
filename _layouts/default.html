@@ -34,6 +34,30 @@
     a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
     code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    img { max-width: 100%; height: auto; }
+    /* wide tables scroll sideways inside their own box instead of widening the page */
+    table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0 0 1rem; }
+    th, td { padding: .3rem 1rem .3rem 0; white-space: nowrap; }
+    th { border-bottom: 1px solid var(--rule); }
+    td img { max-width: none; vertical-align: middle; }
+    /* GitHub activity card (filled by /assets/js/gh-card.js) */
+    #gh-card {
+      background: #0d1f14; color: #d1fae5; font-family: system-ui, sans-serif;
+      padding: 20px; border-radius: 12px; max-width: 480px;
+    }
+    #gh-card a { color: #4ade80; text-decoration: none; font-size: 1.2em; }
+    .gh-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .gh-head img { width: 48px; height: 48px; border-radius: 50%; }
+    .gh-stats { display: flex; gap: 24px; margin-bottom: 16px; }
+    .gh-stats b { display: block; font-size: 1.4em; color: #4ade80; }
+    .gh-grid {
+      display: grid; grid-template-rows: repeat(7, 11px); grid-auto-flow: column;
+      grid-auto-columns: 11px; gap: 3px; margin: 8px 0 16px;
+    }
+    .gh-grid span { border-radius: 2px; }
+    .gh-lang { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 0.9em; }
+    .gh-bar { height: 8px; background: #2fb35a; border-radius: 4px; }
+    .gh-note { font-size: 0.8em; opacity: 0.7; margin-top: 12px; }
     .profile { float: right; width: min(100%, 32rem); margin: 0 0 1rem 2rem; }
     .particle-container { position: relative; width: 100%; height: 22rem; opacity: .6; }
     .address { margin: .25rem 0 0; color: var(--muted); font-size: .95rem; text-align: right; }
@@ -52,6 +76,7 @@
     {{ content }}
     <footer>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</footer>
   </main>
+  <script src="/assets/js/gh-card.js"></script>
   <script src="/assets/js/particle.js"></script>
 </body>
 </html>
