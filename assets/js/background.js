@@ -6,7 +6,8 @@
 // Draws into <canvas id="background"> (see _layouts/default.html) with the
 // three.js that particle.js also uses. The colour is the CSS variable
 // --network and the strength is the canvas's CSS opacity, so both follow the
-// light and dark themes. With "reduce motion" turned on, the particles stay put.
+// light and dark themes (system setting or the toggle in theme.js). With
+// "reduce motion" turned on, the particles stay put.
 import * as THREE from 'three';
 
 const CONFIG = {
@@ -282,10 +283,13 @@ function start(canvas) {
   document.addEventListener('pointerout', e => { if (!e.relatedTarget) cursor.on = false; });
   window.addEventListener('blur', () => { cursor.on = false; });
 
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  // Recolour when the system theme changes, or when the toggle (theme.js) sets <html data-theme>
+  const onThemeChange = () => {
     readColor();
     if (!moving) draw();
-  });
+  };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', onThemeChange);
+  new MutationObserver(onThemeChange).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   reduceMotion.addEventListener('change', setMotion);
 
   readColor();
