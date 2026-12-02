@@ -25,11 +25,11 @@ His research is in cognitive computational neuroscience, where he develops stati
 
 ### Open-Source Tools
 
+<div id="gh-card">Loading GitHub activity...</div>
+
 Dr. Wang is commitment to Findable, Accessible, Interoperable, and Reusable for research software (*FAIR4RS*). He is the lead developer of [RAVE project (rave.wiki)](https://rave.wiki), a reproducible analysis and visualization framework for human iEEG. He is also the creator and maintainer of the [threeBrain](https://github.com/dipterix/three-brain-js), a 3D viewer engine for human neuroscience. More available at his [GitHub](https://github.com/dipterix) repository.
 
 ![](/assets/img/yael.png)
-
-<div id="gh-card">Loading GitHub activity...</div>
 
 |Source Package|Status|Description & Documentations|
 |:--|:--|:--|
