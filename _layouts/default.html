@@ -15,10 +15,12 @@
     gtag('config', '{{ site.google_analytics }}');
   </script>
   {% endif %}
+  <!-- three.js for background.js and particle.js; to upgrade, add the new build under assets/js/lib/ and change this path -->
+  <script type="importmap">{ "imports": { "three": "/assets/js/lib/three-0.186.1/three.module.js" } }</script>
   <style>
-    :root { --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --link: #0b62c4; --rule: #d8dee4; }
+    :root { --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --link: #0b62c4; --rule: #d8dee4; --network: #0b62c4; --network-opacity: .4; }
     @media (prefers-color-scheme: dark) {
-      :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --link: #6cb6ff; --rule: #30363d; }
+      :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --link: #6cb6ff; --rule: #30363d; --network: #6cb6ff; --network-opacity: .5; }
     }
     * { box-sizing: border-box; }
     html { color-scheme: light dark; }
@@ -26,6 +28,12 @@
       margin: 0; background: var(--bg); color: var(--fg);
       font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
+    /* page background: drifting particles linked by lines (drawn by /assets/js/background.js) */
+    #background {
+      position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh;
+      opacity: var(--network-opacity); pointer-events: none;
+    }
+    @media print { #background { display: none; } }
     main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; }
     h1 { margin: 0; font-size: 2.25rem; font-weight: 600; line-height: 1.2; }
     .subtitle { margin: .35rem 0 1.75rem; color: var(--muted); }
@@ -71,6 +79,7 @@
   </style>
 </head>
 <body>
+  <canvas id="background" aria-hidden="true"></canvas>
   <main>
     <h1>{{ site.title }}</h1>
     {% if page.subtitle %}<p class="subtitle">{{ page.subtitle }}</p>{% endif %}
@@ -78,6 +87,7 @@
     <footer>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</footer>
   </main>
   <script src="/assets/js/gh-card.js"></script>
-  <script src="/assets/js/particle.js"></script>
+  <script type="module" src="/assets/js/background.js"></script>
+  <script type="module" src="/assets/js/particle.js"></script>
 </body>
 </html>
