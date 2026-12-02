@@ -47,6 +47,7 @@
     main {
       max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 2rem;
       -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px);  /* soften the background behind the text */
+      overflow-x: clip;  /* the brain's canvas overhangs its box (particle.js); never let it widen the page */
     }
     h1 { margin: 0; font-size: 2.25rem; font-weight: 600; line-height: 1.2; }
     .subtitle { margin: .35rem 0 1.75rem; color: var(--muted); }

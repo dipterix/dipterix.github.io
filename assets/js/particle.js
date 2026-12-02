@@ -11,6 +11,15 @@ import * as THREE from 'three';
 
 const DEFAULT_IMAGE_PREFIX = '/assets/img/particles-';
 const MAX_FPS = 60;
+// The image turns a little to face the mouse cursor
+const FACE_CURSOR = {
+  maxAngle: THREE.MathUtils.degToRad(15),   // largest turn, left/right and up/down
+  reach: 400,   // cursor distance from the image's centre (CSS px) that gives about 3/4 of maxAngle
+  lag: 0.25,    // seconds to cover most of the way to a new angle (smoothing)
+};
+// The canvas reaches this share of the box's size past each of its edges (transparent),
+// so the side of a turned image that comes forward is not cut off at the box's edge
+const OVERHANG = 0.12;
 
 const vertexShader = /* glsl */ `
 // @author brunoimbrizi / http://brunoimbrizi.com
@@ -404,10 +413,10 @@ class Particles {
     this.object3D = this.hitArea = null;
   }
 
-  // Scales the image to the height of the view
+  // Scales the image to the height of the box
   resize() {
     if (!this.object3D) return;
-    const scale = this.view.fovHeight / this.height;
+    const scale = this.view.boxHeight / this.height;
     this.object3D.scale.set(scale, scale, 1);
     this.hitArea.scale.set(scale, scale, 1);
     this.object3D.material.uniforms.uPointScale.value = this.view.pointScale;
@@ -431,7 +440,12 @@ class ParticleView {
     this.pointer = new THREE.Vector2();
     this.particles = new Particles(this);
     this.scene.add(this.particles.container);
-    container.appendChild(this.renderer.domElement);
+    // The canvas overhangs the box (OVERHANG); it lets the pointer through to the
+    // text around it, and the box itself takes the clicks and moves (addListeners)
+    const canvas = this.renderer.domElement;
+    canvas.style.position = 'absolute';
+    canvas.style.pointerEvents = 'none';
+    container.appendChild(canvas);
 
     this.addListeners();
     this.resize();
@@ -449,16 +463,44 @@ class ParticleView {
   }
 
   addListeners() {
-    const canvas = this.renderer.domElement;
-    canvas.addEventListener('click', () => this.next());
+    const box = this.container;
+    box.addEventListener('click', () => this.next());
     // Mouse and pen use pointer events. Touch uses touch events, which keep
     // coming while the finger scrolls the page; pointer events stop there.
-    canvas.addEventListener('pointermove', e => {
+    box.addEventListener('pointermove', e => {
       if (e.pointerType !== 'touch') this.onMove(e.clientX, e.clientY);
     });
     const onTouch = e => this.onMove(e.touches[0].clientX, e.touches[0].clientY);
-    canvas.addEventListener('touchstart', onTouch, { passive: true });
-    canvas.addEventListener('touchmove', onTouch, { passive: true });
+    box.addEventListener('touchstart', onTouch, { passive: true });
+    box.addEventListener('touchmove', onTouch, { passive: true });
+
+    // Where the mouse cursor is on the page, for faceCursor(). Mouse and pen
+    // only: a finger on a touch screen is scrolling, not pointing.
+    this.cursor = null;
+    this.reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'touch') this.cursor = { x: e.clientX, y: e.clientY };
+    }, { passive: true });
+    document.addEventListener('pointerout', e => {
+      if (!e.relatedTarget) this.cursor = null;   // left the window: turn back to face the viewer
+    });
+  }
+
+  // Turns the image a little toward the mouse: cursor to the right, it turns
+  // right (its right side recedes); cursor above, it tilts up
+  faceCursor(delta) {
+    let turn = 0, tilt = 0;
+    if (this.cursor && !this.reduceMotion.matches) {
+      const { maxAngle, reach } = FACE_CURSOR;
+      const rect = this.renderer.domElement.getBoundingClientRect();
+      turn = maxAngle * Math.tanh((this.cursor.x - (rect.left + rect.width / 2)) / reach);
+      tilt = maxAngle * Math.tanh((this.cursor.y - (rect.top + rect.height / 2)) / reach);
+    }
+    // ease toward the new angles, at the same speed whatever the frame rate
+    const ease = 1 - Math.exp(-delta / FACE_CURSOR.lag);
+    const rotation = this.particles.container.rotation;
+    rotation.y += (turn - rotation.y) * ease;   // about the vertical axis: + faces right
+    rotation.x += (tilt - rotation.x) * ease;   // about the horizontal axis: + faces down
   }
 
   // Pushes particles away from the pointer at (clientX, clientY)
@@ -480,21 +522,30 @@ class ParticleView {
     if (time - this.lastFrame < 1000 / MAX_FPS - 4) return;
     this.lastFrame = time;
     this.timer.update(time);
-    this.particles.update(this.timer.getDelta());
+    const delta = this.timer.getDelta();
+    this.faceCursor(delta);
+    this.particles.update(delta);
     this.renderer.render(this.scene, this.camera);
   }
 
   resize() {
     const { clientWidth: width, clientHeight: height } = this.container;
     if (!width || !height) return;
-    this.camera.aspect = width / height;
+    // canvas = box + the overhang on each side
+    const padX = Math.round(width * OVERHANG), padY = Math.round(height * OVERHANG);
+    const canvas = this.renderer.domElement;
+    this.renderer.setSize(width + 2 * padX, height + 2 * padY);
+    canvas.style.left = `${-padX}px`;
+    canvas.style.top = `${-padY}px`;
+    this.camera.aspect = (width + 2 * padX) / (height + 2 * padY);
     this.camera.updateProjectionMatrix();
-    // height of the view at z = 0, where the image is
+    // height of the box in scene units at z = 0, where the image is: the image fills the box, not the overhang
     const halfFov = THREE.MathUtils.degToRad(this.camera.fov) / 2;
-    this.fovHeight = 2 * Math.tan(halfFov) * this.camera.position.z;
-    this.renderer.setSize(width, height);
-    // drawing-buffer pixels covered by one unit of size, one unit away from the camera
-    this.pointScale = this.renderer.getDrawingBufferSize(new THREE.Vector2()).y / (2 * Math.tan(halfFov));
+    this.boxHeight = 2 * Math.tan(halfFov) * this.camera.position.z * height / (height + 2 * padY);
+    // drawing-buffer pixels per unit of particle size, one unit from the camera. Measured on the
+    // box, not the canvas, so particles keep the size they had relative to the image
+    const boxPixels = this.renderer.getDrawingBufferSize(new THREE.Vector2()).y * height / (height + 2 * padY);
+    this.pointScale = boxPixels / (2 * Math.tan(halfFov));
     this.particles.resize();
   }
 
