@@ -10,6 +10,7 @@
 import * as THREE from 'three';
 
 const DEFAULT_IMAGE_PREFIX = '/assets/img/particles-';
+const MAX_FPS = 60;
 
 const vertexShader = /* glsl */ `
 // @author brunoimbrizi / http://brunoimbrizi.com
@@ -17,9 +18,7 @@ const vertexShader = /* glsl */ `
 precision highp float;
 
 attribute float pindex;
-attribute vec3 position;
-attribute vec3 offset;
-attribute vec2 uv;
+attribute vec3 position;   // the particle's pixel in the image
 attribute float angle;
 
 uniform mat4 modelViewMatrix;
@@ -29,12 +28,13 @@ uniform float uTime;
 uniform float uRandom;
 uniform float uDepth;
 uniform float uSize;
+uniform float uPointScale;   // pixels per unit of size at distance 1 from the camera
 uniform vec2 uTextureSize;
 uniform sampler2D uTexture;
 uniform sampler2D uTouch;
 
 varying vec2 vPUv;
-varying vec2 vUv;
+varying float vCoverage;
 
 //
 // Description : Array and textureless GLSL 2D simplex noise function.
@@ -105,10 +105,8 @@ float random(float n) {
 }
 
 void main() {
-  vUv = uv;
-
   // particle uv
-  vec2 puv = offset.xy / uTextureSize;
+  vec2 puv = position.xy / uTextureSize;
   vPUv = puv;
 
   // pixel color
@@ -116,9 +114,9 @@ void main() {
   float grey = colA.r * 0.21 + colA.g * 0.71 + colA.b * 0.07;
 
   // displacement
-  vec3 displaced = offset;
+  vec3 displaced = position;
   // randomise
-  displaced.xy += vec2(random(pindex) - 0.5, random(offset.x + pindex) - 0.5) * uRandom;
+  displaced.xy += vec2(random(pindex) - 0.5, random(position.x + pindex) - 0.5) * uRandom;
   float rndz = (random(pindex) + snoise(vec2(pindex * 0.1, uTime * 0.1)));
   displaced.z += rndz * (random(pindex) * 2.0 * uDepth);
   // center
@@ -137,10 +135,13 @@ void main() {
 
   // final position
   vec4 mvPosition = modelViewMatrix * vec4(displaced, 1.0);
-  mvPosition.xyz += position * psize;
-  vec4 finalPosition = projectionMatrix * mvPosition;
+  gl_Position = projectionMatrix * mvPosition;
 
-  gl_Position = finalPosition;
+  // One point per particle, as large on screen as the psize-wide square the
+  // original drew around it at this depth (one vertex instead of four)
+  float size = psize * uPointScale / -mvPosition.z;
+  gl_PointSize = max(size, 1.0);
+  vCoverage = min(size * size, 1.0);   // smaller than a pixel: fade it instead of shrinking it
 }
 `;
 
@@ -152,7 +153,7 @@ precision highp float;
 uniform sampler2D uTexture;
 
 varying vec2 vPUv;
-varying vec2 vUv;
+varying float vCoverage;
 
 void main() {
   // pixel color
@@ -161,8 +162,8 @@ void main() {
   // circle
   float border = 0.3;
   float radius = 0.5;
-  float dist = radius - distance(vUv, vec2(0.5));
-  color.a = smoothstep(0.0, border, dist);
+  float dist = radius - distance(gl_PointCoord, vec2(0.5));
+  color.a = smoothstep(0.0, border, dist) * vCoverage;
 
   gl_FragColor = color;
 }
@@ -177,14 +178,19 @@ const easeInQuad = t => t * t;
 class TouchTexture {
   constructor() {
     this.size = 64;
-    this.maxAge = 120;   // frames
+    this.maxAge = 2;     // seconds a touch lasts (the original's 120 frames at 60 fps)
     this.radius = 0.5;   // fraction of the texture size
     this.trail = [];
     this.canvas = document.createElement('canvas');
     this.canvas.width = this.canvas.height = this.size;
     this.ctx = this.canvas.getContext('2d');
     this.clear();
+    this.idle = true;    // trail empty and canvas already black: nothing to redraw or upload
     this.texture = new THREE.Texture(this.canvas);
+    // read only by the vertex shader, which always samples the full-size level: no mipmaps
+    this.texture.minFilter = this.texture.magFilter = THREE.LinearFilter;
+    this.texture.generateMipmaps = false;
+    this.texture.needsUpdate = true;
   }
 
   clear() {
@@ -201,14 +207,18 @@ class TouchTexture {
       force = Math.min((dx * dx + dy * dy) * 10000, 1);
     }
     this.trail.push({ x: uv.x, y: uv.y, age: 0, force });
+    this.idle = false;
   }
 
-  update() {
+  // delta: seconds since the last frame
+  update(delta) {
+    if (this.idle) return;
     this.clear();
-    this.trail.forEach(point => point.age++);
+    this.trail.forEach(point => { point.age += delta; });
     this.trail = this.trail.filter(point => point.age <= this.maxAge);
     this.trail.forEach(point => this.drawTouch(point));
     this.texture.needsUpdate = true;
+    this.idle = this.trail.length === 0;   // just cleared the last one
   }
 
   drawTouch(point) {
@@ -292,6 +302,7 @@ class Particles {
       uRandom: { value: 1 },
       uDepth: { value: 10 },
       uSize: { value: 0 },
+      uPointScale: { value: this.view.pointScale },
       uTextureSize: { value: new THREE.Vector2(width, height) },
       uTexture: { value: this.texture },
       uTouch: { value: this.touch.texture },
@@ -300,41 +311,27 @@ class Particles {
       uniforms, vertexShader, fragmentShader, depthTest: false, transparent: true,
     });
 
-    // One small square per particle
-    const geometry = new THREE.InstancedBufferGeometry();
-    const positions = new THREE.BufferAttribute(new Float32Array(12), 3);
-    positions.setXYZ(0, -0.5, 0.5, 0.0);
-    positions.setXYZ(1, 0.5, 0.5, 0.0);
-    positions.setXYZ(2, -0.5, -0.5, 0.0);
-    positions.setXYZ(3, 0.5, -0.5, 0.0);
-    geometry.setAttribute('position', positions);
-    const uvs = new THREE.BufferAttribute(new Float32Array(8), 2);
-    uvs.setXY(0, 0.0, 0.0);
-    uvs.setXY(1, 1.0, 0.0);
-    uvs.setXY(2, 0.0, 1.0);
-    uvs.setXY(3, 1.0, 1.0);
-    geometry.setAttribute('uv', uvs);
-    geometry.setIndex(new THREE.BufferAttribute(new Uint16Array([0, 2, 1, 2, 3, 1]), 1));
-
-    // Per particle: its pixel's index and position, and the direction the
-    // pointer pushes it. The index wraps past 65535 (Uint16Array), as it did in
-    // the original; the shader's per-particle randomness is seeded by it.
+    // One point per particle: its pixel's position and index, and the direction
+    // the pointer pushes it. The index wraps past 65535 (Uint16Array), as it did
+    // in the original; the shader's per-particle randomness is seeded by it.
+    const positions = new Float32Array(numVisible * 3);
     const indices = new Uint16Array(numVisible);
-    const offsets = new Float32Array(numVisible * 3);
     const angles = new Float32Array(numVisible);
     for (let i = 0, j = 0; i < numPoints; i++) {
       if (red(i) <= threshold) continue;
-      offsets[j * 3 + 0] = i % width;
-      offsets[j * 3 + 1] = Math.floor(i / width);
+      positions[j * 3 + 0] = i % width;
+      positions[j * 3 + 1] = Math.floor(i / width);
       indices[j] = i;
       angles[j] = Math.random() * Math.PI;
       j++;
     }
-    geometry.setAttribute('pindex', new THREE.InstancedBufferAttribute(indices, 1, false));
-    geometry.setAttribute('offset', new THREE.InstancedBufferAttribute(offsets, 3, false));
-    geometry.setAttribute('angle', new THREE.InstancedBufferAttribute(angles, 1, false));
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('pindex', new THREE.BufferAttribute(indices, 1));
+    geometry.setAttribute('angle', new THREE.BufferAttribute(angles, 1));
 
-    this.object3D = new THREE.Mesh(geometry, material);
+    this.object3D = new THREE.Points(geometry, material);
+    this.object3D.frustumCulled = false;   // the shader moves the points; the image is always in view
     this.container.add(this.object3D);
   }
 
@@ -369,7 +366,7 @@ class Particles {
   update(delta) {
     this.updateTweens(delta);
     if (!this.object3D) return;
-    this.touch.update();
+    this.touch.update(delta);
     const u = this.object3D.material.uniforms;
     u.uTime.value += delta;
     // the scatter and the particle size swell and shrink slowly
@@ -413,6 +410,7 @@ class Particles {
     const scale = this.view.fovHeight / this.height;
     this.object3D.scale.set(scale, scale, 1);
     this.hitArea.scale.set(scale, scale, 1);
+    this.object3D.material.uniforms.uPointScale.value = this.view.pointScale;
   }
 }
 
@@ -422,7 +420,8 @@ class ParticleView {
     const prefix = container.getAttribute('image-prefix');
     this.imagePrefix = prefix || DEFAULT_IMAGE_PREFIX;
 
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    // No multisampling (the shader softens the particles' edges) and no depth buffer (nothing is depth-tested)
+    this.renderer = new THREE.WebGLRenderer({ alpha: true, depth: false });
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(50, 1, 1, 10000);
     this.camera.position.z = 300;
@@ -441,7 +440,10 @@ class ParticleView {
 
     // Animate only while the portrait is on screen
     new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) this.timer.reset();
+      if (entry.isIntersecting) {
+        this.timer.reset();
+        this.lastFrame = -Infinity;
+      }
       this.renderer.setAnimationLoop(entry.isIntersecting ? time => this.animate(time) : null);
     }).observe(container);
   }
@@ -474,6 +476,9 @@ class ParticleView {
   }
 
   animate(time) {
+    // At most MAX_FPS frames a second: 120 Hz screens would otherwise draw twice as often
+    if (time - this.lastFrame < 1000 / MAX_FPS - 4) return;
+    this.lastFrame = time;
     this.timer.update(time);
     this.particles.update(this.timer.getDelta());
     this.renderer.render(this.scene, this.camera);
@@ -485,8 +490,11 @@ class ParticleView {
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     // height of the view at z = 0, where the image is
-    this.fovHeight = 2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2) * this.camera.position.z;
+    const halfFov = THREE.MathUtils.degToRad(this.camera.fov) / 2;
+    this.fovHeight = 2 * Math.tan(halfFov) * this.camera.position.z;
     this.renderer.setSize(width, height);
+    // drawing-buffer pixels covered by one unit of size, one unit away from the camera
+    this.pointScale = this.renderer.getDrawingBufferSize(new THREE.Vector2()).y / (2 * Math.tan(halfFov));
     this.particles.resize();
   }
 

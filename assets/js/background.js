@@ -20,6 +20,7 @@ const CONFIG = {
   speed: [6, 18],        // CSS px per second, random in this range
   fadeTime: 1.5,         // seconds for a particle to fade in or out
   cursorDistance: 180,   // the pointer links to particles closer than this, CSS px (0: off)
+  fps: 30,               // frames drawn per second; the drift is slow, so more only costs power
 };
 
 const canvas = document.getElementById('background');
@@ -32,7 +33,8 @@ if (canvas) {
 }
 
 function start(canvas) {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, powerPreference: 'low-power' });
+  // No depth buffer: the drawing is flat, so it would only be screen-sized memory to clear each frame
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, depth: false, powerPreference: 'low-power' });
   // Screen coordinates in CSS pixels, y pointing down
   const camera = new THREE.OrthographicCamera(0, 1, 0, 1, -1, 1);
   const scene = new THREE.Scene();
@@ -239,7 +241,8 @@ function start(canvas) {
       }
     }
     linkGeometry.instanceCount = k;
-    linkEnds.needsUpdate = linkAlpha.needsUpdate = true;
+    upload(linkEnds, k);
+    upload(linkAlpha, k);
 
     for (let i = 0; i < count; i++) {
       dotPosition.array[3 * i] = x[i];
@@ -247,12 +250,26 @@ function start(canvas) {
       dotAlpha.array[i] = life[i];
     }
     dotGeometry.setDrawRange(0, count);
-    dotPosition.needsUpdate = dotAlpha.needsUpdate = true;
+    upload(dotPosition, count);
+    upload(dotAlpha, count);
 
     renderer.render(scene, camera);
   }
 
+  // Sends only the first `n` items of a buffer to the GPU, not the whole preallocated array.
+  // (Skipped when n is 0: WebGL reads a zero-length range as "everything", and nothing is drawn anyway.)
+  function upload(attribute, n) {
+    if (!n) return;
+    attribute.clearUpdateRanges();
+    attribute.addUpdateRange(0, n * attribute.itemSize);
+    attribute.needsUpdate = true;
+  }
+
+  let lastFrame = -Infinity;
   function animate(time) {
+    // CONFIG.fps frames a second; the 4 ms slack keeps 60 and 120 Hz screens to every 2nd or 4th frame
+    if (time - lastFrame < 1000 / CONFIG.fps - 4) return;
+    lastFrame = time;
     timer.update(time);
     step(Math.min(timer.getDelta(), 0.1));
     draw();
@@ -262,6 +279,7 @@ function start(canvas) {
     moving = !reduceMotion.matches;
     if (moving) {
       timer.reset();
+      lastFrame = -Infinity;
       renderer.setAnimationLoop(animate);
     } else {
       renderer.setAnimationLoop(null);
