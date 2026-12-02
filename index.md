@@ -53,24 +53,12 @@ Dr. Wang is commitment to Findable, Accessible, Interoperable, and Reusable for 
 |[![spfda](https://img.shields.io/github/r-package/v/dipterix/spfda/master?logo=r&style=flat-square&color=white&label=spfda)](https://github.com/dipterix/spfda)|[![r-universe](https://dipterix.r-universe.dev/badges/spfda?color=blue&style=classic)](https://dipterix.r-universe.dev/spfda) [![CRAN downloads](https://cranlogs.r-pkg.org/badges/spfda)](https://CRAN.R-project.org/package=spfda)|[Sparse function-on-scalar group-bridge regression](https://dipterix.org/spfda/)|
 
 
-* Reproducible Analysis and Visualization of iEEG (RAVE) ([rave.wiki](https://rave.wiki), supported by NIH R01MH133717, U01NS113339, R24MH117529)
-  * [ravepipeline](https://dipterix.org/ravepipeline): Reproducible pipeline framework for scientific studies
-  * [ravetools](https://dipterix.org/ravetools): Signal-processing and image-registration toolbox for iEEG
-  * [ravecore](https://rave.wiki/ravecore/): Core RAVE package for handling gigabyte-scale iEEG and DBS datasets
-  * [ravedash](https://dipterix.org/ravedash): Dashboards for interactive scientific visualization
-* Your Advanced Electrode Localizer (YAEL, [video demo](https://youtu.be/hfHZMfqIaGY), [code](https://github.com/rave-ieeg/rave-pipelines/tree/main/modules/electrode_localization))
-* Web-based 3D brain viewer ([threeBrain](https://dipterix.org/threeBrain))
-* Imaging and electrophysiology data IO
-  * [bidsr](https://dipterix.org/bidsr): Parser for the Brain Imaging Data Structure ([BIDS](https://bids-specification.readthedocs.io))
-  * [readNSx](https://dipterix.org/readNSx): Reader for NEV/NSx files (Blackrock Neurotech, Ripple Neuro) and BCI2000 (a general-purpose brain-computer interface system) recordings
-  * [ieegio](https://dipterix.org/ieegio): Swiss Army knife for iEEG, DBS, and medical imaging file formats
-* Out-of-memory array (tensor) storage ([filearray](https://dipterix.org/filearray))
-* Functional group-bridge regression ([spfda](https://dipterix.org/spfda))
-* Overlapping cluster detection with functional FDR control (package under development; [focr](https://github.com/dipterix/focr), [ICSA 2023](https://www.dropbox.com/s/p35pzgcb3lwsh6h/2023-ICSA-eFCR-20230601.pdf?dl=0))
-* iEEG signal processing toolbox ([ravetools](https://dipterix.org/ravetools))
-* Interface to ANTs (Advanced Normalization Tools; [rpyANTs](https://dipterix.org/rpyANTs))
-* Isolated Python environments for reproducible R pipelines ([rpymat](https://dipterix.org/rpymat))
-* Modular Shiny dashboard templates with AI-agent support ([shidashi](https://dipterix.org/shidashi))
+* **RAVE** ([rave.wiki](https://rave.wiki); [*NeuroImage* 2020](https://doi.org/10.1016/j.neuroimage.2020.117341); NIH R01MH133717, U01NS113339, R24MH117529): every interactive module is backed by a pipeline ([ravepipeline](https://dipterix.org/ravepipeline)) that can be built, re-run, and shared from R or Python without opening the dashboard
+* **YAEL**, Your Advanced Electrode Localizer ([*eNeuro* 2023](https://doi.org/10.1523/ENEURO.0328-23.2023), [video demo](https://youtu.be/hfHZMfqIaGY), [code](https://github.com/rave-ieeg/rave-pipelines/tree/main/modules/electrode_localization)): electrode localization from imaging preprocessing to labeled contacts in one interactive module
+* **threeBrain engine** ([three-brain-js](https://github.com/dipterix/three-brain-js)): one WebGPU/WebGL2 rendering engine behind the R and Python viewers; a viewer saves as a self-contained page that opens in any browser, no server needed
+* **Agent-operable dashboards** ([shidashi](https://dipterix.org/shidashi)): Shiny modules expose their actions as MCP tools, so AI agents can run the same analyses a user clicks through; RAVE modules are built on it
+* **Functional group bridge** ([*Biometrics* 2023](https://doi.org/10.1111/biom.13684), [spfda](https://dipterix.org/spfda)): estimates the regression coefficients and the time intervals where they are nonzero in a single fit
+* **Overlapping cluster detection with functional FDR control** ([focr](https://github.com/dipterix/focr), [ICSA 2023](https://www.dropbox.com/s/p35pzgcb3lwsh6h/2023-ICSA-eFCR-20230601.pdf?dl=0))
 
 ### Publications
 

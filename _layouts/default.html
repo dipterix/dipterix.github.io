@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ site.title }}</title>
   <meta name="description" content="{{ site.description | escape }}">
+  <!-- every link opens in a new tab (browsers add rel="noopener" for target="_blank" by themselves);
+       a link that should stay in this tab gets target="_self". Same-page "#..." links would open a new tab too. -->
+  <base target="_blank">
   <link rel="icon" href="/assets/img/rave-logo-1x1-small.jpg">
   {% if site.google_analytics %}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
