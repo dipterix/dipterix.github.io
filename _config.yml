@@ -12,3 +12,4 @@ exclude:
   - README.md
   - LICENSE
   - dipterix.github.io.Rproj
+  - preview.sh

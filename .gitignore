@@ -50,3 +50,5 @@ assets/img/cool-bugs/IMG_3147.png
 citations.bib
 # written by .github/scripts/github-stats.sh on each Pages build
 assets/data/github.json
+# written by .github/scripts/rave-modules.sh on each Pages build
+_data/rave_pipelines.json

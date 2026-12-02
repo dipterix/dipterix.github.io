@@ -1,7 +1,8 @@
 # Builds dipterix.org with GitHub Pages' own Jekyll and deploys it.
 # Based on GitHub's starter workflow "Deploy Jekyll with GitHub Pages
-# dependencies preinstalled", plus a step that saves the data for the GitHub
-# card on the front page, and a weekly run so that data stays current.
+# dependencies preinstalled", plus steps that save the data for the GitHub
+# card and the RAVE "modules" badge on the front page, and a weekly run so
+# that data stays current.
 # Requires Settings > Pages > Build and deployment > Source: "GitHub Actions".
 name: Build and deploy site
 
@@ -36,6 +37,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_USER: ${{ github.repository_owner }}
         run: bash .github/scripts/github-stats.sh assets/data/github.json
+      - name: Count RAVE modules for the package table
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/rave-modules.sh _data/rave_pipelines.json
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Build with Jekyll
