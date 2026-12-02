@@ -7,7 +7,8 @@
   const card = document.getElementById("gh-card");
   if (!card) return;
 
-  const COLORS = ["#1a3323", "#14532d", "#1e7a3c", "#2fb35a", "#4ade80"];  // GitHub's levels 0-4
+  // Tiles get class l0-l4 for GitHub's activity levels; the layout's CSS colours
+  // them from --gh-tiles, so they follow the light/dark theme
   const CELL = 10, STEP = 13;   // tile size and tile-to-tile distance, in SVG units
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -27,7 +28,7 @@
       const day = utcDate(date);
       const what = count === 0 ? "No contributions" : count === 1 ? "1 contribution" : `${fmt(count)} contributions`;
       tiles += `<rect x="${w * STEP}" y="${day.getUTCDay() * STEP}" width="${CELL}" height="${CELL}" rx="2"` +
-               ` fill="${COLORS[level] || COLORS[0]}"><title>${what} on ${dayName(day)}</title></rect>`;
+               ` class="l${level >= 0 && level <= 4 ? level : 0}"><title>${what} on ${dayName(day)}</title></rect>`;
     }));
 
     // Month names above the week where each month starts; skip a month with

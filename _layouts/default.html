@@ -22,9 +22,15 @@
     try { const theme = localStorage.getItem('theme'); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; } catch (e) {}
   </script>
   <style>
-    /* Dark theme unless the toggle picked light */
-    :root { color-scheme: dark; --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --link: #6cb6ff; --rule: #30363d; --network: #6cb6ff; --network-opacity: .5; }
-    :root[data-theme="light"] { color-scheme: light; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --link: #0b62c4; --rule: #d8dee4; --network: #808080; --network-opacity: .4; }
+    /* Dark theme unless the toggle picked light. --accent colours links and the GitHub card. */
+    :root { color-scheme: dark; --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --accent: #6cb6ff; --rule: #30363d; --network: #6cb6ff; --network-opacity: .5; }
+    :root[data-theme="light"] { color-scheme: light; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --accent: #0b62c4; --rule: #d8dee4; --network: #808080; --network-opacity: .4; }
+    /* What uses the accent. These follow the theme by themselves; point one elsewhere to set it apart. */
+    :root {
+      --link: var(--accent);      /* links */
+      --gh-text: var(--accent);   /* the GitHub card's numbers */
+      --gh-tiles: var(--accent);  /* the GitHub card's busiest days; quieter days fade into the page background */
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0; background: var(--bg); color: var(--fg);
@@ -77,18 +83,24 @@
     /* only the last column (descriptions) wraps: badge cells stay on one line and the table fits on desktop */
     td:last-child { white-space: normal; }
     td:last-child a { display: inline-block; min-width: 12rem; }  /* readable width when the table scrolls on phones */
-    /* GitHub activity card (filled by /assets/js/gh-card.js) */
+    /* GitHub activity card (filled by /assets/js/gh-card.js); its colours come from --gh-text and --gh-tiles */
     #gh-card {
-      background: #0d1f14; color: #d1fae5; font-family: system-ui, sans-serif;
-      padding: 20px; border-radius: 12px; max-width: 46rem;
+      margin-bottom: 7px; padding: 20px; max-width: 46rem; font-family: system-ui, sans-serif;
+      background: transparent; border: 1px dashed color-mix(in oklab, var(--gh-tiles) 45%, transparent); border-radius: 12px;
     }
     .gh-stats { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 16px; }
-    .gh-stats b { display: block; font-size: 1.4em; color: #4ade80; }
-    .gh-stats small { display: block; font-size: .75em; opacity: .7; }
-    .gh-months { position: relative; height: 1.2em; margin-top: 12px; font-size: .75em; opacity: .8; }
+    .gh-stats b { display: block; font-size: 1.4em; color: var(--gh-text); }
+    .gh-stats small { display: block; font-size: .75em; color: var(--muted); }
+    .gh-months { position: relative; height: 1.2em; margin-top: 12px; font-size: .75em; color: var(--muted); }
     .gh-months span { position: absolute; top: 0; }
     #gh-card svg { display: block; width: 100%; height: auto; margin: 4px 0 12px; }
-    .gh-note { font-size: 0.8em; opacity: 0.7; }
+    .gh-note { font-size: 0.8em; color: var(--muted); }
+    /* Contribution tiles by GitHub's activity level: 0 = none (neutral), 1-4 = more and more of --gh-tiles */
+    #gh-card .l0 { fill: color-mix(in oklab, var(--fg) 10%, var(--bg)); }
+    #gh-card .l1 { fill: color-mix(in oklab, var(--gh-tiles) 30%, var(--bg)); }
+    #gh-card .l2 { fill: color-mix(in oklab, var(--gh-tiles) 55%, var(--bg)); }
+    #gh-card .l3 { fill: color-mix(in oklab, var(--gh-tiles) 78%, var(--bg)); }
+    #gh-card .l4 { fill: var(--gh-tiles); }
     @media (max-width: 480px) {
       .gh-stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }  /* all-time stats, then past-year */
       .gh-months span:nth-child(even) { display: none; }  /* no room for every month */
