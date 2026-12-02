@@ -18,17 +18,13 @@
   <!-- three.js for background.js and particle.js; to upgrade, add the new build under assets/js/lib/ and change this path -->
   <script type="importmap">{ "imports": { "three": "/assets/js/lib/three-0.186.1/three.module.js" } }</script>
   <script>
-    // Theme picked with the toggle (/assets/js/theme.js), applied before the page is drawn; none = follow the system
+    // Theme picked with the toggle (/assets/js/theme.js), applied before the page is drawn; none = dark
     try { const theme = localStorage.getItem('theme'); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; } catch (e) {}
   </script>
   <style>
-    /* Light theme, unless the system asks for dark (and the toggle did not pick light) or the toggle picked dark.
-       Keep the two dark lines identical. */
-    :root { color-scheme: light; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --link: #0b62c4; --rule: #d8dee4; --network: #808080; --network-opacity: .4; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) { color-scheme: dark; --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --link: #6cb6ff; --rule: #30363d; --network: #6cb6ff; --network-opacity: .5; }
-    }
-    :root[data-theme="dark"] { color-scheme: dark; --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --link: #6cb6ff; --rule: #30363d; --network: #6cb6ff; --network-opacity: .5; }
+    /* Dark theme unless the toggle picked light */
+    :root { color-scheme: dark; --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --link: #6cb6ff; --rule: #30363d; --network: #6cb6ff; --network-opacity: .5; }
+    :root[data-theme="light"] { color-scheme: light; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --link: #0b62c4; --rule: #d8dee4; --network: #808080; --network-opacity: .4; }
     * { box-sizing: border-box; }
     body {
       margin: 0; background: var(--bg); color: var(--fg);
@@ -48,7 +44,10 @@
     .theme-toggle svg { width: 1.25rem; height: 1.25rem; }
     .theme-toggle[hidden], .theme-toggle[aria-pressed="true"] .moon, .theme-toggle[aria-pressed="false"] .sun { display: none; }
     @media print { #background, .theme-toggle { display: none; } }
-    main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; }
+    main {
+      max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 2rem;
+      -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px);  /* soften the background behind the text */
+    }
     h1 { margin: 0; font-size: 2.25rem; font-weight: 600; line-height: 1.2; }
     .subtitle { margin: .35rem 0 1.75rem; color: var(--muted); }
     h3 { margin: 1.75rem 0 .5rem; font-size: 1.15rem; }
@@ -56,6 +55,18 @@
     a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
     code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    /* Email address: its "@" and "." are drawn here (SVG masks in the text colour), so the page text
+       holds no address for scrapers. /assets/js/email.js puts the real address on the clipboard on copy. */
+    .email { white-space: nowrap; }  /* the drawn separators would otherwise let the address break at any of them */
+    /* screens too narrow for the whole address (36 characters x .6em x .9 + 3.75em of page and list padding) */
+    @media (max-width: 23.2em) { .email { white-space: normal; } }
+    /* each separator fills one monospace character cell: 0.6em wide, from the descender (-0.2em) to the ascender (0.8em) */
+    .email i {
+      display: inline-block; width: .6em; height: 1em; vertical-align: -.2em; background: currentColor;
+      -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat;
+    }
+    .email .at { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 20' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cellipse cx='6.1' cy='10' rx='2.3' ry='2.9'/%3E%3Cpath d='M8.4 7.4V12.6a1.35 1.35 0 0 0 2.7 0V10.4A5.1 7.6 0 1 0 8.6 17'/%3E%3C/svg%3E"); }
+    .email .dot { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 20'%3E%3Crect x='4.3' y='12.6' width='3.4' height='3.4' rx='.6'/%3E%3C/svg%3E"); }
     img { max-width: 100%; height: auto; }
     /* wide tables scroll sideways inside their own box instead of widening the page */
     table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0 0 1rem; }
@@ -94,7 +105,7 @@
 </head>
 <body>
   <canvas id="background" aria-hidden="true"></canvas>
-  <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+  <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true" hidden>
     <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.5A9 9 0 1 1 10.5 3.5a7.5 7.5 0 0 0 10 10z"/></svg>
     <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.41 1.41M16.95 16.95l1.41 1.41M5.64 18.36l1.41-1.41M16.95 7.05l1.41-1.41"/></svg>
   </button>
@@ -106,6 +117,7 @@
   </main>
   <script src="/assets/js/gh-card.js"></script>
   <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/email.js"></script>
   <script type="module" src="/assets/js/background.js"></script>
   <script type="module" src="/assets/js/particle.js"></script>
 </body>

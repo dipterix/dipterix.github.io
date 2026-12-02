@@ -15,7 +15,7 @@ His research is in cognitive computational neuroscience, where he develops stati
 
 * [Google Scholar](https://scholar.google.com/citations?hl=en&user=CMesk0IAAAAJ), [ORCID](https://orcid.org/0000-0001-5629-1116)
 * [GitHub](https://github.com/dipterix)
-* Email: `zhengjia.wang` *at* `pennmedicine` _dot_ `upenn` _dot_ `edu`
+* <span style="white-space: nowrap;">Email: <code class="email">zhengjia<i class="dot"></i>wang<i class="at"></i>pennmedicine<i class="dot"></i>upenn<i class="dot"></i>edu</code></span>
 
 ### Education
 
